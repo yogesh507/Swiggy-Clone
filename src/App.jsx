@@ -1,0 +1,24 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import Home from "./Components/Home";
+import Restaurant from "./Components/Restaurant";
+import "./index.css";
+import { BrowserRouter , Routes , Route } from "react-router";
+import RestaurantMenu from "./Components/RestaurantMenu";
+
+function App(){
+    
+    return(
+        <>
+        <BrowserRouter>
+        <Routes>
+            <Route path="/" element={<Home></Home>}></Route>
+            <Route path="/restaurants" element={<Restaurant></Restaurant>}></Route>
+            <Route path="/city/delhi/:id" element={<RestaurantMenu></RestaurantMenu>}></Route>
+        </Routes>
+        </BrowserRouter>
+        </>
+    )
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
